@@ -122,7 +122,7 @@
 
 - [x] T022 [P] Update `README.md` with Flash Quiz overview, SDD artifact links, local run (`npm run dev`), and test (`npm test`) instructions
 - [x] T023 Run `npm test` and verify 100% of unit tests pass across `tests/questions.test.js`, `tests/quizEngine.test.js`, and `tests/timer.test.js`
-- [ ] T024 Execute all 6 manual validation scenarios from `specs/001-flash-quiz/quickstart.md` across mobile (`375px`) and desktop (`1280px`) viewports and deploy statically to Netlify
+- [x] T024 Execute all 6 manual validation scenarios from `specs/001-flash-quiz/quickstart.md` across mobile (`375px`) and desktop (`1280px`) viewports and deploy statically to Netlify
 
 ---
 

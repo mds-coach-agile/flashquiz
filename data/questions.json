@@ -1,0 +1,72 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Which HTTP status code indicates that a requested resource was not found?",
+    "options": ["200 OK", "301 Moved Permanently", "404 Not Found", "500 Internal Server Error"],
+    "correctIndex": 2
+  },
+  {
+    "id": "q2",
+    "prompt": "How many bits make up one standard byte?",
+    "options": ["4 bits", "8 bits", "16 bits"],
+    "correctIndex": 1
+  },
+  {
+    "id": "q3",
+    "prompt": "Which CSS layout module is designed for two-dimensional (rows and columns) layouts?",
+    "options": ["CSS Grid", "Flexbox", "CSS Float"],
+    "correctIndex": 0
+  },
+  {
+    "id": "q4",
+    "prompt": "What does the acronym JSON stand for?",
+    "options": [
+      "JavaScript Object Notation",
+      "Java Standard Output Network",
+      "Joined Serial Object Nodes",
+      "JavaScript Ordered Namespace"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "q5",
+    "prompt": "What is the worst-case time complexity of Binary Search on a sorted array?",
+    "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+    "correctIndex": 1
+  },
+  {
+    "id": "q6",
+    "prompt": "Which Git command creates a new local copy of a remote repository?",
+    "options": ["git fork", "git clone", "git pull", "git init"],
+    "correctIndex": 1
+  },
+  {
+    "id": "q7",
+    "prompt": "In HTML5, which attribute makes a <script> tag load as a native ES module?",
+    "options": ["mode=\"es\"", "module=\"true\"", "type=\"module\""],
+    "correctIndex": 2
+  },
+  {
+    "id": "q8",
+    "prompt": "Which HTTP method is specifically intended to replace an entire target resource idempotently?",
+    "options": ["POST", "PATCH", "PUT", "OPTIONS"],
+    "correctIndex": 2
+  },
+  {
+    "id": "q9",
+    "prompt": "What does the 'S' in SOLID software design principles stand for?",
+    "options": [
+      "Static Typing",
+      "Single Responsibility",
+      "Structured Inheritance",
+      "Service Isolation"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "q10",
+    "prompt": "Which built-in Node.js module provides a zero-dependency automated test runner?",
+    "options": ["node:assert-runner", "node:spec", "node:test", "node:unit"],
+    "correctIndex": 2
+  }
+]

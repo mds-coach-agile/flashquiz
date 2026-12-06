@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flash Quiz — Quiz Relâmpago</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="brand-header">
+        <span class="brand-icon" aria-hidden="true">⚡</span>
+        <div>
+          <span class="brand-title">Flash Quiz</span>
+          <span class="brand-subtitle">Quiz Relâmpago</span>
+        </div>
+      </header>
+
+      <!-- WELCOME SCREEN -->
+      <section id="screen-welcome" class="card screen" aria-labelledby="welcome-heading">
+        <p class="eyebrow">Timed Multiple-Choice Quiz</p>
+        <h1 id="welcome-heading" class="screen-title">Ready to beat the clock?</h1>
+        <p class="screen-copy">
+          Answer <strong id="welcome-total">10</strong> multiple-choice questions one at a time.
+          Each question has a <strong>15-second</strong> countdown—running out of time counts as a wrong answer.
+        </p>
+
+        <ul class="rules-grid" aria-label="Quiz overview">
+          <li class="rule-pill">
+            <span class="rule-value" id="rule-count">10</span>
+            <span class="rule-label">Questions</span>
+          </li>
+          <li class="rule-pill">
+            <span class="rule-value">15s</span>
+            <span class="rule-label">Per Question</span>
+          </li>
+          <li class="rule-pill">
+            <span class="rule-value">✓ / ✕</span>
+            <span class="rule-label">Instant Feedback</span>
+          </li>
+        </ul>
+
+        <button id="btn-start" type="button" class="btn btn-primary btn-block">
+          Start Quiz
+        </button>
+      </section>
+
+      <!-- ACTIVE QUESTION SCREEN -->
+      <section id="screen-quiz" class="card screen hidden" aria-label="Active quiz question">
+        <div class="quiz-hud">
+          <span id="progress-label" class="progress-badge" aria-label="Question progress">1 / 10</span>
+
+          <div
+            id="timer-badge"
+            class="timer-badge"
+            role="timer"
+            aria-live="off"
+            aria-label="Time remaining"
+          >
+            <svg class="timer-ring" viewBox="0 0 44 44" aria-hidden="true">
+              <circle class="timer-track" cx="22" cy="22" r="18" />
+              <circle id="timer-progress" class="timer-fill" cx="22" cy="22" r="18" />
+            </svg>
+            <span id="timer-seconds" class="timer-seconds">15s</span>
+          </div>
+        </div>
+
+        <div
+          id="progress-track"
+          class="progress-track"
+          role="progressbar"
+          aria-label="Quiz progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="10"
+        >
+          <div id="progress-fill" class="progress-fill" style="width: 10%"></div>
+        </div>
+
+        <h2 id="question-prompt" class="question-prompt">Loading question…</h2>
+
+        <div id="options-list" class="options-list" role="group" aria-label="Answer options"></div>
+
+        <div
+          id="feedback-banner"
+          class="feedback-banner hidden"
+          role="status"
+          aria-live="polite"
+        >
+          <span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span>
+          <span id="feedback-text" class="feedback-text"></span>
+        </div>
+
+        <div id="next-wrap" class="next-wrap hidden">
+          <button id="btn-next" type="button" class="btn btn-primary btn-block">
+            Next Question
+          </button>
+        </div>
+      </section>
+
+      <!-- FINAL SCORE SCREEN -->
+      <section id="screen-results" class="card screen hidden" aria-labelledby="results-heading">
+        <p class="eyebrow">Quiz Complete</p>
+        <h2 id="results-heading" class="screen-title">Your Final Score</h2>
+
+        <div class="score-hero">
+          <p class="score-ratio" id="final-score">0 / 10</p>
+          <p class="score-percent" id="final-percent">0% correct</p>
+        </div>
+
+        <div class="stats-row" aria-label="Outcome breakdown">
+          <div class="stat-box stat-correct">
+            <span class="stat-value" id="stat-correct">0</span>
+            <span class="stat-label">Correct</span>
+          </div>
+          <div class="stat-box stat-incorrect">
+            <span class="stat-value" id="stat-incorrect">0</span>
+            <span class="stat-label">Incorrect</span>
+          </div>
+          <div class="stat-box stat-timeout">
+            <span class="stat-value" id="stat-timeout">0</span>
+            <span class="stat-label">Timed Out</span>
+          </div>
+        </div>
+
+        <button id="btn-restart" type="button" class="btn btn-primary btn-block">
+          Restart Quiz
+        </button>
+      </section>
+
+      <!-- ERROR FALLBACK SCREEN -->
+      <section id="screen-error" class="card screen hidden" role="alert">
+        <h2 class="screen-title">Unable to Load Quiz</h2>
+        <p id="error-message" class="screen-copy">
+          Something went wrong while loading the question bank.
+        </p>
+        <button id="btn-retry" type="button" class="btn btn-primary btn-block">
+          Try Again
+        </button>
+      </section>
+    </main>
+
+    <script type="module" src="./src/ui/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "flash-quiz",
+  "version": "1.0.0",
+  "description": "Flash Quiz (Quiz Relâmpago) — Spec-Driven Development SPA for Assignment 5",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "test": "node --test tests/*.test.js"
+  }
+}

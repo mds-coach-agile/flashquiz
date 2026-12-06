@@ -1,50 +1,36 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Flash Quiz Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Static Client-Side Architecture (NON-NEGOTIABLE)
+Flash Quiz MUST run entirely in the browser as a static single-page web application with no backend server, no database, and no external runtime API dependency. All application assets MUST deploy directly to Netlify as static files with zero required build step.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Focused Assignment Scope
+Every feature MUST trace directly to Assignment 5 Task A ("Flash Quiz" / Quiz Relâmpago) acceptance criteria: at least 8 multiple-choice questions stored in code or a local JSON file, one question shown at a time with 3–4 options, a per-question countdown timer where time-out counts as a wrong answer, a progress indicator, immediate per-question feedback, a final score screen with total correct count and a Restart button, and a visually attractive responsive UI. Out-of-scope features (user accounts, leaderboards, backend persistence, quiz editors) MUST NOT be added so development effort remains comparable to Task B.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Decoupled Logic & Automated Testing (NON-NEGOTIABLE)
+Core quiz domain logic (question bank validation, progression, answer evaluation, timeout handling, score summary, and session reset) MUST live in pure JavaScript ES modules decoupled from DOM manipulation. All core domain rules MUST be verified by automated unit tests runnable via Node's built-in test runner (`node --test`) without requiring third-party test frameworks or a browser harness.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Deterministic Timer & Single-Resolution Integrity
+Each active question MUST resolve strictly once—either by a user selecting an option before the countdown reaches zero, or by timer expiration marking the question as wrong. Once resolved, all option inputs MUST lock immediately to prevent double-scoring or click/timeout race conditions. Restarting the quiz MUST cancel any active timer and reset score, progress, and answer history cleanly to initial state.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Simplicity, Responsiveness & Accessibility
+The implementation MUST use standard web platform technologies (semantic HTML5, modern CSS3, native ES2022 modules) with zero unnecessary runtime dependencies. Layouts MUST adapt cleanly across mobile (`360px`) and desktop (`1440px`) viewports without horizontal overflow, communicate default/correct/incorrect/timed-out states using both accessible color contrast and text/icon cues, and support full keyboard operation (`Tab`, `Enter`, `Space`).
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technical & Deployment Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- **Runtime Stack**: Semantic HTML5, CSS3, browser-native ES Modules (`type="module"`), and local JSON question bank (`data/questions.json`).
+- **Automated Verification**: `package.json` with `"type": "module"` and `"test": "node --test tests/*.test.js"` verifying dataset schema (`>= 8` questions, `3–4` options, valid answer index), quiz state transitions, timeout-as-wrong handling, single-resolution guard, and clean restart.
+- **Hosting**: Static deployment on Netlify configured via `netlify.toml` (`publish = "."`).
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Spec-Driven Workflow & Quality Gates
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- **Ordered SDD Pipeline**: Development MUST follow `constitution -> specify -> plan -> tasks -> implement` with human review gates after `constitution`, `specify`, and `plan`, and all artifacts versioned under `.specify/` and `specs/` in Git.
+- **Pre-Code Compliance Check**: `/speckit-plan` and `/speckit-analyze` MUST confirm zero constitution violations before implementation starts.
+- **Process Telemetry**: Each SDD phase SHOULD be committed cleanly to Git and tracked (time spent, prompt count, rework episodes, defects) for the Assignment 5 comparative analysis.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This Constitution supersedes ad-hoc implementation decisions across specification, planning, task generation, and coding. Amendments require updating `.specify/memory/constitution.md` with a semantic version bump (`MAJOR` for incompatible principle removals/redefinitions, `MINOR` for new principles or expanded guidance, `PATCH` for clarifications) and updating `Last Amended` to the current ISO date (`YYYY-MM-DD`). All plans, task lists, and final deliverables MUST pass a compliance review against these principles prior to deployment.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
